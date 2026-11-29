@@ -1,11 +1,11 @@
 {
   "schema": "btc-radar/v1",
-  "digest_date": "2026-11-23",
+  "digest_date": "2026-11-29",
   "window": {
     "from": "2026-09-26",
-    "to": "2026-11-23"
+    "to": "2026-11-29"
   },
-  "generated_at": "2026-11-23T19:32:34.265877+00:00",
+  "generated_at": "2026-11-29T19:32:00.530863+00:00",
   "context": {
     "latest_bitcoin_core_release": {
       "version": "v32.1",
@@ -3502,6 +3502,31 @@
           "type": "merged pull request",
           "date": "2026-11-23",
           "url": "https://github.com/ElementsProject/lightning/pull/9720"
+        }
+      ]
+    },
+    {
+      "id": "lnd-11632",
+      "project": "lnd",
+      "title": "Critical-labeled LND correctness batch hardens gossip and funding cleanup",
+      "layer": "lightning",
+      "status": "merged",
+      "severity": "critical",
+      "verification": "author-reported",
+      "what_happened": "The authors report enforcing BOLT 7 node ordering before signature validation, rejecting unusable remote HTLC constraints during funding, releasing pinned state for failed pending channels, enforcing BOLT 1 text rules, storing local announcement proofs durably, and budgeting future gossip messages by retained-memory cost. Behavior and test claims were not independently reproduced.",
+      "why_it_matters": "The reported changes address unbounded decoded gossip-cache memory, lost local proofs after restart, and stale pending-channel state. Cleanup preserves persistent peer connections when other channels remain.",
+      "affects": [
+        "LND operators",
+        "LND funding and gossip integrators"
+      ],
+      "not_yet": "Merged into master on 2026-11-27; tagged release inclusion and maintenance-branch integration are not verified. A backport label is not a merged backport. Not a Bitcoin consensus activation.",
+      "uncertainty": "Critical reflects the upstream severity-critical review label, not an independently assessed vulnerability rating. No exploitation or fund loss established. Tests and Unicode review are author-reported. V1 aliases retain trailing NUL padding but reject embedded NUL; unassigned Unicode code points are tolerated.",
+      "sources": [
+        {
+          "publisher": "GitHub lightningnetwork/lnd",
+          "type": "merged pull request",
+          "date": "2026-11-27",
+          "url": "https://github.com/lightningnetwork/lnd/pull/11632"
         }
       ]
     }
