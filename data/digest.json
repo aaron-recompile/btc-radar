@@ -1,11 +1,11 @@
 {
   "schema": "btc-radar/v1",
-  "digest_date": "2026-12-01",
+  "digest_date": "2026-12-02",
   "window": {
     "from": "2026-09-26",
-    "to": "2026-12-01"
+    "to": "2026-12-02"
   },
-  "generated_at": "2026-12-01T19:32:06.173106+00:00",
+  "generated_at": "2026-12-02T19:31:51.144900+00:00",
   "context": {
     "latest_bitcoin_core_release": {
       "version": "v32.1",
@@ -3598,6 +3598,36 @@
           "type": "merged pull request",
           "date": "2026-12-01",
           "url": "https://github.com/ACINQ/eclair/pull/3440"
+        }
+      ],
+      "verification": "author-reported"
+    },
+    {
+      "id": "cln-plugin-9757-shutdown-deadlock",
+      "project": "cln",
+      "title": "CLN merges Rust plugin shutdown and missed-wakeup deadlock fix",
+      "layer": "lightning",
+      "status": "merged",
+      "what_happened": "Core Lightning merged #9757 on December 2. The final diff replaces broadcast shutdown notification with persistent Running/ShuttingDown/Stopped watch state, makes the driver observe shutdown, drains queued output before stopping, and adds four lifecycle regression tests.",
+      "why_it_matters": "The author reports that a shutdown signal sent before join() could be lost, leaving join() waiting indefinitely, and that shutdown() previously did not stop the driver loop. This matters to Rust cln-plugin integrations coordinating graceful exit; the merged implementation also preserves queued output before join() returns.",
+      "affects": [
+        "Rust cln-plugin developers",
+        "Plugin lifecycle and graceful shutdown"
+      ],
+      "not_yet": "Merge and final diff verified, not a released-version or deployed-node claim. Regression tests were inspected but not run independently; no exploit, CVE or fund-loss claim.",
+      "uncertainty": "Failure behavior and fix effectiveness remain author-reported, not independently reproduced. The final implementation uses three shutdown states, not the boolean described in the PR opening text.",
+      "sources": [
+        {
+          "publisher": "GitHub ElementsProject/lightning",
+          "type": "merged pull request",
+          "date": "2026-12-02",
+          "url": "https://github.com/ElementsProject/lightning/pull/9757"
+        },
+        {
+          "publisher": "GitHub ElementsProject/lightning",
+          "type": "final pull request diff",
+          "date": "2026-12-02",
+          "url": "https://github.com/ElementsProject/lightning/pull/9757/files"
         }
       ],
       "verification": "author-reported"
