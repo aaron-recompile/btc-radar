@@ -1,11 +1,11 @@
 {
   "schema": "btc-radar/v1",
-  "digest_date": "2026-12-02",
+  "digest_date": "2026-12-03",
   "window": {
     "from": "2026-09-26",
-    "to": "2026-12-02"
+    "to": "2026-12-03"
   },
-  "generated_at": "2026-12-02T19:31:51.144900+00:00",
+  "generated_at": "2026-12-03T19:31:56.791536+00:00",
   "context": {
     "latest_bitcoin_core_release": {
       "version": "v32.1",
@@ -3628,6 +3628,66 @@
           "type": "final pull request diff",
           "date": "2026-12-02",
           "url": "https://github.com/ElementsProject/lightning/pull/9757/files"
+        }
+      ],
+      "verification": "author-reported"
+    },
+    {
+      "id": "lnd-11636-bolt12-settlement",
+      "project": "lnd",
+      "title": "LND merges BOLT 12 settlement with explicit cancellation and storage limitations",
+      "layer": "lightning",
+      "status": "merged",
+      "what_happened": "LND merged #11636 on December 3. The author describes reconstructing invoices from the first HTLC envelope, authenticating its payment path id, and emitting Open when the invoice row is stored rather than when an invoice request is answered. Invoice RPCs expose bolt12_detail.",
+      "why_it_matters": "The upstream severity-critical label means expert security/consensus review, not a verified exploit rating. The author reports that partial or failing HTLCs can leave canceled rows until garbage collection; deleting a canceled row can permit reconstruction and settlement over the same path before expiry. These limitations matter to BOLT 12 invoice lifecycle integrations.",
+      "affects": [
+        "BOLT 12 offer operators",
+        "Invoice event subscribers"
+      ],
+      "not_yet": "Merge is verified; released-version inclusion and runtime behavior are not independently verified. Offers still expose offer_issuer_id because blinded message paths are absent; only invoice payment paths are blinded. No CVE or observed exploitation inferred.",
+      "uncertainty": "Author-reported: expiry is two hours after issue; invoice-request throughput bounds row creation at 10 requests per second. A completion-only write and persistent cancellation record remain future work, not delivered fixes.",
+      "sources": [
+        {
+          "publisher": "GitHub lightningnetwork/lnd",
+          "type": "merged pull request",
+          "date": "2026-12-03",
+          "url": "https://github.com/lightningnetwork/lnd/pull/11636"
+        }
+      ],
+      "verification": "author-reported"
+    },
+    {
+      "id": "eclair-v0148-security-release",
+      "project": "eclair",
+      "title": "Eclair v0.14.8 security-hardening release requires Bitcoin Core 32.x",
+      "layer": "lightning",
+      "status": "released",
+      "what_happened": "ACINQ published Eclair v0.14.8 on December 3 as a security-hardening patch. Maintainers recommend upgrading and state that some addressed issues can be exploited by malicious nodes. Version-pinned notes list the post-restart cleaner replayed-fulfill fix (#3447) and long-route attribution decryption fix (#3448), and require Bitcoin Core 32.x.",
+      "why_it_matters": "Operators have a concrete security release and dependency change to evaluate. The #3447 author reports ignoring settlements for local payments no longer pending and resuming the cleaner on errors rather than restarting it without state. Maintainers say channel closure is unnecessary for upgrading; newer Core versions have not been extensively tested.",
+      "affects": [
+        "Eclair node operators",
+        "Bitcoin Core backend compatibility"
+      ],
+      "not_yet": "Release publication and notes verified; binaries, signatures, builds, exploitability and operational upgrade behavior were not independently tested. No inferred CVE, fund-loss event or deployment coverage.",
+      "uncertainty": "Security impact, fix effectiveness and compatibility are maintainer-reported. Changelog inclusion does not independently establish a particular exploit mechanism.",
+      "sources": [
+        {
+          "publisher": "GitHub ACINQ/eclair",
+          "type": "release",
+          "date": "2026-12-03",
+          "url": "https://github.com/ACINQ/eclair/releases/tag/v0.14.8"
+        },
+        {
+          "publisher": "GitHub ACINQ/eclair",
+          "type": "version-pinned release notes",
+          "date": "2026-12-03",
+          "url": "https://raw.githubusercontent.com/ACINQ/eclair/v0.14.8/docs/release-notes/eclair-v0.14.8.md"
+        },
+        {
+          "publisher": "GitHub ACINQ/eclair",
+          "type": "merged pull request",
+          "date": "2026-12-03",
+          "url": "https://github.com/ACINQ/eclair/pull/3447"
         }
       ],
       "verification": "author-reported"
