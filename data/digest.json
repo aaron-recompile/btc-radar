@@ -1,11 +1,11 @@
 {
   "schema": "btc-radar/v1",
-  "digest_date": "2026-12-03",
+  "digest_date": "2026-12-04",
   "window": {
     "from": "2026-09-26",
-    "to": "2026-12-03"
+    "to": "2026-12-04"
   },
-  "generated_at": "2026-12-03T19:31:56.791536+00:00",
+  "generated_at": "2026-12-04T19:31:27.828181+00:00",
   "context": {
     "latest_bitcoin_core_release": {
       "version": "v32.1",
@@ -3688,6 +3688,36 @@
           "type": "merged pull request",
           "date": "2026-12-03",
           "url": "https://github.com/ACINQ/eclair/pull/3447"
+        }
+      ],
+      "verification": "author-reported"
+    },
+    {
+      "id": "lnd-11651-v021-correctness-backport",
+      "project": "lnd",
+      "title": "LND backports security-relevant correctness fixes to v0.21.x, excluding absent BOLT 12 code",
+      "layer": "lightning",
+      "status": "merged",
+      "what_happened": "LND merged #11651 into v0.21.x-branch on December 4, backporting #11632. The author reports announcement node-order validation, valid advertised HTLC bounds, failed funding-state cleanup, durable local announcement proofs, and retained-memory budgeting for the future gossip cache.",
+      "why_it_matters": "This moves the fixes onto the release branch rather than only master. The author reports preserving reconnect state when a peer still has channels and enforcing BOLT text rules for aliases and BOLT 11 descriptions. The parent carries severity-critical (expert security/consensus review), not an independently verified exploit rating.",
+      "affects": [
+        "LND v0.21.x operators",
+        "Lightning gossip and channel funding integrations"
+      ],
+      "not_yet": "Merged into the release branch, not evidence of a published release or deployed fix. BOLT 12 validation files are explicitly omitted because that package is absent from v0.21.x; copied parent text must not be read as release-branch BOLT 12 support.",
+      "uncertainty": "Behavior, regression coverage, vet/test/lint results and backport parity are author-reported, not independently reproduced. No CVE, active exploitation, fund loss or binary verification inferred.",
+      "sources": [
+        {
+          "publisher": "GitHub lightningnetwork/lnd",
+          "type": "merged pull request",
+          "date": "2026-12-04",
+          "url": "https://github.com/lightningnetwork/lnd/pull/11651"
+        },
+        {
+          "publisher": "GitHub lightningnetwork/lnd",
+          "type": "parent merged pull request",
+          "date": "2026-11-27",
+          "url": "https://github.com/lightningnetwork/lnd/pull/11632"
         }
       ],
       "verification": "author-reported"
